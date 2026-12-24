@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>12 组人像配方 · Stylize Assets</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f3;color:#1f1c20;font:15px/1.55 -apple-system,"PingFang SC",sans-serif}
+main{width:min(94%,1220px);margin:auto;padding:24px 0 60px}
+button,a{padding:0;color:inherit;font:inherit;border:none;background:none;text-decoration:none;cursor:pointer}
+button:focus-visible,a:focus-visible, #stage:focus-within{outline:3px solid #7552d4;outline-offset:3px}
+header,.bar,.cluster,.mini,.links,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:16px;border-bottom:1px solid #bcb8b5;margin-bottom:22px;flex-wrap:wrap}
+header b{font:italic 30px/1.1 Didot,"Times New Roman",serif;letter-spacing:-1.1px}
+code, .num, .mini,header span{font:12px/1.5 Menlo,monospace;letter-spacing:.02em}
+header span,.mini,code{color:#6e676c}
+.hero{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(270px,1fr);gap:32px;align-items:center}
+#stage{position:relative;aspect-ratio:3/2;overflow:hidden;background:#e6e2df;--x:36%;isolation:isolate}
+#stage img,#stage input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
+#before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+#stage input{opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:1;-webkit-appearance:none}
+#stage input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:100%}
+#stage input::-moz-range-thumb{width:1px;border:0}
+#divider{position:absolute;inset-block:0;width:2px;background:white;left:var(--x);transform:translateX(-50%);box-shadow:0 0 9px #0002}
+#divider b{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;color:#393340;background:#fff;display:grid;place-items:center;font:18px/1 Arial}
+#divider.hide{display:none}
+.tools{margin-top:9px;font-size:13px;color:#625f65;flex-wrap:wrap}
+.tools button:hover,.links a:hover{text-decoration:underline}
+.cluster{gap:16px}
+h1{margin:16px 0 12px;font-size:clamp(26px,2.5vw,39px);font-weight:550;letter-spacing:-.02em;line-height:1.18}
+p{color:#615c60;margin:0 0 18px;line-height:1.75;min-height:3.5em}
+.bar button{background:#e8e6e3;border-radius:50%;width:32px;height:32px;font-size:19px}
+.bar button:hover{background:#dcd6d4}
+.bar .cluster{gap:6px}
+#stack{font-weight:500;margin:3px 0;font-size:15px}
+.mini{border-top:1px solid #dedad6;margin-top:14px;padding-top:12px;margin-bottom:18px;font-family:inherit;font-size:13px}
+#copy{padding:10px 16px;width:100%;background:#222023;color:#fff;border-radius:5px;font-weight:500}
+#copy:hover{background:#453a46}
+.links{margin-top:14px;font-size:14px;justify-content:flex-start;gap:24px;flex-wrap:wrap}
+#series{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#series[hidden],textarea[hidden]{display:none}
+#series img{width:100%;display:block;margin-bottom:5px}
+#series a{font-size:13px;color:#59545b}
+#series a:hover{color:black;text-decoration:underline}
+nav{margin-top:34px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 14px}
+nav button{text-align:left;font-size:14px;display:block}
+nav img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:9px}
+nav button:hover img{outline:1px solid #9b9398;outline-offset:2px}
+nav button[aria-pressed="true"] img{outline:2px solid #1e1e1e;outline-offset:2px}
+nav .num{color:#7a727b;margin-right:9px}
+textarea{padding:8px;width:100%;font:13px/1.6 inherit;margin-top:6px}
+dialog{padding:0;border:0;max-width:98vw;max-height:96vh;background:#f7f6f3}
+dialog::backdrop{background:#120d16c9}
+dialog img{max-width:96vw;max-height:85vh;display:block}
+dialog .bar{padding:10px 16px}
+@media(max-width:950px){.hero{gap:18px;align-items:start}nav{grid-template-columns:repeat(4,1fr)}.tools{font-size:12px}.cluster{gap:10px}}
+@media(max-width:760px){.hero{display:block}aside{margin-top:24px}header{margin-bottom:14px}main{padding-top:14px;width:92%}header b{font-size:23px}header span{font-size:11px}p{min-height:0}nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}nav button{font-size:12px}nav .num{display:none}h1{margin-top:7px}.tools{font-size:12px}#series{grid-template-columns:repeat(2,minmax(0,190px))}}
+.navlinks{display:flex;gap:20px;align-items:center;font-size:13px}.navlinks a:hover{text-decoration:underline}@media(max-width:650px){.navlinks{width:100%;justify-content:space-between}}</style></head>
+<body><main>
+<header><b>Portrait Studies</b><div class="navlinks"><a href="../">← 195 种风格</a><a href="https://github.com/bbds2802-maker/stylize-assets">GitHub</a><a href="../stylize-assets.zip" download>下载 Skill ↓</a></div></header>
+<div class="hero">
+<section><div id="stage"><img alt="风格化效果" id="after"><img alt="人像原图" id="before"><div id="divider"><b>↔</b></div><input id="slider" type="range" min="0" max="100" value="36" aria-label="原图显示比例"></div>
+<div class="tools"><div class="cluster"><button id="raw">原图</button><button id="both">左右对比</button><button id="processed">效果图</button></div><button id="expand">放大查看 ↗</button></div>
+</section>
+<aside>
+<div class="bar"><span>人像配方　<span class="num" id="counter"></span></span><div class="cluster"><button aria-label="上一款" id="prev">←</button><button aria-label="下一款" id="next">→</button></div></div>
+<h1 id="title" aria-live="polite"></h1><p id="note"></p>
+<code id="layers"></code><div id="stack"></div>
+<div class="mini"><span id="mix"></span><span>1536 × 1024 px</span></div>
+<button id="copy">复制复用指令</button><textarea id="manual" hidden rows="5" readonly aria-label="复用指令"></textarea>
+<div class="links"><a id="get">下载 PNG ↓</a><a id="recipe">下载配方 ↓</a></div>
+<div id="series"><a id="detail"><img alt="面部特写">特写 PNG ↓</a><a id="background"><img alt="渐变底图">底图 PNG ↓</a></div>
+</aside></div>
+<nav id="grid" aria-label="切换风格"></nav>
+<p style="font-size:12px;margin-top:30px">样图为 AI 生成的虚构人物。所有效果均由 stylize-assets 在本地渲染。</p></main><dialog id="zoom"><div class="bar"><span id="caption"></span><button id="close" aria-label="关闭">×</button></div><img id="large" alt="大图"></dialog>
+<script>
+const data={"original":"images/original.png","detail":"images/detail.png","background":"images/background.png","rows":[{"slug":"01-pearl","title":"月光珠母","note":"适合护肤主视觉。保留侧脸明暗，在额头和颧骨上留一点珠光。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 moonlight → nacre → curve，混合强度 0.54，纹理尺度 10，随机种子 9，纸色 #EFFCFF，墨色 #5F4C73，强调色 #E8BDD6。按新图比例导出。制作主图、1.8 倍特写和渐变底图，特写中心位于宽度的 59.5%、高度的 39%。","src":"images/01-pearl.png","recipe":{"version":2,"layers":["nacre","curve"],"strength":0.54,"mode":"series","style":"moonlight","paper":"#EFFCFF","ink":"#5F4C73","accent":"#E8BDD6","size":[1536,1024],"focus":[0.595,0.39],"scale":10,"seed":9,"transparent":false},"layers":"066 + 100 + 188","stack":"月光蓝调、珍珠母光泽、对比曲线"},{"slug":"02-tracking","title":"冰蓝追踪","note":"用细线框标记面部轮廓，适合美容仪科技概念页。框线只作装饰。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 magpie → moonlight，混合强度 0.9，纹理尺度 14，随机种子 9，纸色 #F3FFFE，墨色 #092843，强调色 #B2F2FB。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/02-tracking.png","recipe":{"version":2,"layers":["moonlight"],"strength":0.9,"mode":"single","style":"magpie","paper":"#F3FFFE","ink":"#092843","accent":"#B2F2FB","size":[1536,1024],"focus":[0.595,0.39],"scale":14,"seed":9,"transparent":false},"layers":"097 + 066","stack":"喜鹊特征追踪、月光蓝调"},{"slug":"03-amber","title":"琥珀颗粒","note":"用杏色中间调衬托深棕阴影，适合杂志内页和暖调封面。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 gradient-map → halation → noise，混合强度 0.84，纹理尺度 6，随机种子 9，纸色 #FFF2DD，墨色 #32121A，强调色 #E47133。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/03-amber.png","recipe":{"version":2,"layers":["halation","noise"],"strength":0.84,"mode":"single","style":"gradient-map","paper":"#FFF2DD","ink":"#32121A","accent":"#E47133","size":[1536,1024],"focus":[0.595,0.39],"scale":6,"seed":9,"transparent":false},"layers":"069 + 049 + 192","stack":"三色映射、红色晕光、银盐噪点"},{"slug":"04-glass","title":"黑白长虹玻璃","note":"纵向折射将侧脸分成几个切片，适合新品预告。文字宜另行叠加。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 noir → reeded-glass，混合强度 0.98，纹理尺度 32，随机种子 9，纸色 #F6F4EF，墨色 #302637，强调色 #AD7D8A。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/04-glass.png","recipe":{"version":2,"layers":["reeded-glass"],"strength":0.98,"mode":"single","style":"noir","paper":"#F6F4EF","ink":"#302637","accent":"#AD7D8A","size":[1536,1024],"focus":[0.595,0.39],"scale":32,"seed":9,"transparent":false},"layers":"057 + 007","stack":"黑白电影、长虹玻璃"},{"slug":"05-heat","title":"热感拖影","note":"紫色暗部和橙色高光拉出动势，适合表达温热感的静态海报。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 thermal-glow → motion-trails，混合强度 0.96，纹理尺度 12，随机种子 9，纸色 #FFE6B5，墨色 #111020，强调色 #EF5144。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/05-heat.png","recipe":{"version":2,"layers":["motion-trails"],"strength":0.96,"mode":"single","style":"thermal-glow","paper":"#FFE6B5","ink":"#111020","accent":"#EF5144","size":[1536,1024],"focus":[0.595,0.39],"scale":12,"seed":9,"transparent":false},"layers":"071 + 086","stack":"热成像辉光、变焦拖影"},{"slug":"06-woodcut","title":"松绿木刻","note":"让线条沿颈部起伏，适合印刷插页。放大看细线与纸纤维。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 woodcut → paper-texture，混合强度 1.0，纹理尺度 12，随机种子 9，纸色 #FDF2D3，墨色 #073733，强调色 #AFCC6D。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/06-woodcut.png","recipe":{"version":2,"layers":["paper-texture"],"strength":1.0,"mode":"single","style":"woodcut","paper":"#FDF2D3","ink":"#073733","accent":"#AFCC6D","size":[1536,1024],"focus":[0.595,0.39],"scale":12,"seed":9,"transparent":false},"layers":"010 + 165","stack":"木刻排线、纤维纸张"},{"slug":"07-dither","title":"玫红抖色","note":"三种颜色以细小的点交错成像，放大后看眼睑和颧骨最明显。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 palette-dither，混合强度 1.0，纹理尺度 9，随机种子 9，纸色 #FFF5D9，墨色 #221844，强调色 #F35565。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/07-dither.png","recipe":{"version":2,"layers":[],"strength":1.0,"mode":"single","style":"palette-dither","paper":"#FFF5D9","ink":"#221844","accent":"#F35565","size":[1536,1024],"focus":[0.595,0.39],"scale":9,"seed":9,"transparent":false},"layers":"118","stack":"限色扩散抖色"},{"slug":"08-glow","title":"熔光轮廓","note":"让鼻尖、下颌和前额只剩一圈发光边缘，适合暗色活动封面。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 gradient-map → afterglow，混合强度 1.0，纹理尺度 13，随机种子 9，纸色 #FFF2CC，墨色 #09132B，强调色 #686FE9。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/08-glow.png","recipe":{"version":2,"layers":["afterglow"],"strength":1.0,"mode":"single","style":"gradient-map","paper":"#FFF2CC","ink":"#09132B","accent":"#686FE9","size":[1536,1024],"focus":[0.595,0.39],"scale":13,"seed":9,"transparent":false},"layers":"069 + 098","stack":"三色映射、熔光余晖"},{"slug":"09-water","title":"水光折射","note":"浅蓝光纹穿过背景和侧脸，适合水润主题的配图。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 caustics → moonlight，混合强度 0.62，纹理尺度 12，随机种子 9，纸色 #E3F5FF，墨色 #003650，强调色 #60BCD9。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/09-water.png","recipe":{"version":2,"layers":["moonlight"],"strength":0.62,"mode":"single","style":"caustics","paper":"#E3F5FF","ink":"#003650","accent":"#60BCD9","size":[1536,1024],"focus":[0.595,0.39],"scale":12,"seed":9,"transparent":false},"layers":"055 + 066","stack":"水光焦散、月光蓝调"},{"slug":"10-relief","title":"靛蓝叠线","note":"深蓝底上的高低线条还原侧脸轮廓，适合科技专题页的过渡画面。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 noir → opaline → bloom，混合强度 1.0，纹理尺度 12，随机种子 9，纸色 #E0FAFD，墨色 #071D43，强调色 #349AFE。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/10-relief.png","recipe":{"version":2,"layers":["opaline","bloom"],"strength":1.0,"mode":"single","style":"noir","paper":"#E0FAFD","ink":"#071D43","accent":"#349AFE","size":[1536,1024],"focus":[0.595,0.39],"scale":12,"seed":9,"transparent":false},"layers":"057 + 103 + 194","stack":"黑白电影、叠线山脊、泛光"},{"slug":"11-violet","title":"紫晶粒子","note":"紫色的像素向右散开，适合做拆解、扩散或焕新主题的封面。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 gradient-map → disintegrate，混合强度 1.0，纹理尺度 11，随机种子 9，纸色 #DDD8FF，墨色 #160F39，强调色 #8461DE。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/11-violet.png","recipe":{"version":2,"layers":["disintegrate"],"strength":1.0,"mode":"single","style":"gradient-map","paper":"#DDD8FF","ink":"#160F39","accent":"#8461DE","size":[1536,1024],"focus":[0.595,0.39],"scale":11,"seed":9,"transparent":false},"layers":"069 + 104","stack":"三色映射、散落粒子"},{"slug":"12-echo","title":"橙红重影","note":"从暗红底色中拉出多层金色残影，适合实验海报或专辑封面。","prompt":"用 $stylize-assets 处理我提供的图片，按顺序应用 gradient-map → motion-trails，混合强度 0.95，纹理尺度 9，随机种子 9，纸色 #1D1034，墨色 #FFDE65，强调色 #D8572D。按新图比例导出。生成一张 PNG 和可复用的 JSON 配方。","src":"images/12-echo.png","recipe":{"version":2,"layers":["motion-trails"],"strength":0.95,"mode":"single","style":"gradient-map","paper":"#1D1034","ink":"#FFDE65","accent":"#D8572D","size":[1536,1024],"focus":[0.595,0.39],"scale":9,"seed":9,"transparent":false},"layers":"069 + 086","stack":"三色映射、变焦拖影"}]}, $=x=>document.getElementById(x), rows=data.rows;
+let index=0,timer;
+$('before').src=data.original;
+for (const k of ['detail','background']){
+  $(k).href=data[k];$(k).querySelector('img').src='thumbs/'+k+'.jpg';$(k).download='01-pearl-'+k+'.png';
+}
+function compare(v){
+  $('slider').value=v;$('stage').style.setProperty('--x',v+'%');
+  $('divider').classList.toggle('hide',+v===0||+v===100);
+  $('slider').setAttribute('aria-valuetext','原图 '+v+'%，效果图 '+(100-v)+'%');
+}
+$('slider').oninput=e=>compare(e.target.value);
+$('raw').onclick=()=>compare(100);$('processed').onclick=()=>compare(0);$('both').onclick=()=>compare(50);
+rows.forEach((r,i)=>{
+  const el=document.createElement('button'), img=new Image(), num=document.createElement('span');
+  img.alt=''; img.loading='lazy'; img.src='thumbs/'+r.slug+'.jpg';num.className='num';num.textContent=r.slug.slice(0,2);
+  el.append(img,num,r.title);el.onclick=()=>{show(i);if(window.innerWidth<=760)$('stage').scrollIntoView({block:'start'})};$('grid').append(el);
+});
+function show(i){
+  index=(i+rows.length)%rows.length;const r=rows[index];
+  $('counter').textContent=r.slug.slice(0,2)+' / 12';
+  $('after').src=r.src;$('after').alt=r.title;
+  for (const id of ['title','note','layers','stack']) $(id).textContent=r[id];
+  $('series').hidden=index!==0;
+  $('mix').textContent='效果强度 '+Math.round(100*r.recipe.strength)+'%';
+  $('get').href=r.src;$('get').download=r.slug+'.png';
+  $('recipe').href='recipes/'+r.slug+'.json';$('recipe').download=r.slug+'.json';
+  $('manual').hidden=true;$('copy').textContent='复制复用指令';
+  Array.from($('grid').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===index)));
+  if(+$('slider').value===100)compare(36);
+}
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1);
+$('expand').onclick=()=>{
+  const orig=+$('slider').value===100;$('caption').textContent=orig?'原图':rows[index].title;
+  $('large').src=orig?data.original:rows[index].src;$('zoom').showModal();
+};
+$('close').onclick=()=>$('zoom').close();
+$('zoom').onclick=e=>{if(e.target===$('zoom'))$('zoom').close()};
+document.addEventListener('keydown',e=>{
+  if($('zoom').open||['INPUT','TEXTAREA'].includes(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);
+});
+$('copy').onclick=async()=>{
+  const text=rows[index].prompt;clearTimeout(timer);
+  try{await navigator.clipboard.writeText(text);$('copy').textContent='已复制';timer=setTimeout(()=>$('copy').textContent='复制复用指令',1600)}
+  catch{const el=$('manual');el.value=text;el.hidden=false;el.select();$('copy').textContent='请复制下方指令'}
+};
+show(0);compare(36);
+</script></body></html>

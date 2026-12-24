@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "layers": [
+    "nacre",
+    "curve"
+  ],
+  "strength": 0.54,
+  "mode": "series",
+  "style": "moonlight",
+  "paper": "#EFFCFF",
+  "ink": "#5F4C73",
+  "accent": "#E8BDD6",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 10,
+  "seed": 9,
+  "transparent": false
+}

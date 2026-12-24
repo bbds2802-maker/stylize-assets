@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "layers": [
+    "motion-trails"
+  ],
+  "strength": 0.95,
+  "mode": "single",
+  "style": "gradient-map",
+  "paper": "#1D1034",
+  "ink": "#FFDE65",
+  "accent": "#D8572D",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 9,
+  "seed": 9,
+  "transparent": false
+}

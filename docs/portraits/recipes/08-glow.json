@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "layers": [
+    "afterglow"
+  ],
+  "strength": 1.0,
+  "mode": "single",
+  "style": "gradient-map",
+  "paper": "#FFF2CC",
+  "ink": "#09132B",
+  "accent": "#686FE9",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 13,
+  "seed": 9,
+  "transparent": false
+}

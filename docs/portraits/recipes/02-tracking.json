@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "layers": [
+    "moonlight"
+  ],
+  "strength": 0.9,
+  "mode": "single",
+  "style": "magpie",
+  "paper": "#F3FFFE",
+  "ink": "#092843",
+  "accent": "#B2F2FB",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 14,
+  "seed": 9,
+  "transparent": false
+}

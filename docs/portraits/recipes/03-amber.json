@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "layers": [
+    "halation",
+    "noise"
+  ],
+  "strength": 0.84,
+  "mode": "single",
+  "style": "gradient-map",
+  "paper": "#FFF2DD",
+  "ink": "#32121A",
+  "accent": "#E47133",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 6,
+  "seed": 9,
+  "transparent": false
+}

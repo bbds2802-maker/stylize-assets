@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "layers": [
+    "moonlight"
+  ],
+  "strength": 0.62,
+  "mode": "single",
+  "style": "caustics",
+  "paper": "#E3F5FF",
+  "ink": "#003650",
+  "accent": "#60BCD9",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 12,
+  "seed": 9,
+  "transparent": false
+}

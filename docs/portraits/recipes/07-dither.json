@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "layers": [],
+  "strength": 1.0,
+  "mode": "single",
+  "style": "palette-dither",
+  "paper": "#FFF5D9",
+  "ink": "#221844",
+  "accent": "#F35565",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 9,
+  "seed": 9,
+  "transparent": false
+}

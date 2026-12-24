@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>195 种静态素材风格 · Stylize Assets</title>
+  <style>
+    :root {
+      --paper:#f8f7f3; --ink:#242121; --muted:#68635f; --line:#d8d4ca;
+      --wine:#812e42; --tint:#efe5e4; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+      color:var(--ink); background:var(--paper); font-synthesis:none;
+    }
+    * {box-sizing:border-box}
+    body {margin:0}
+    button,input {font:inherit;color:inherit}
+    button {cursor:pointer}
+    button:focus-visible,input:focus-visible,a:focus-visible {outline:2px solid var(--wine);outline-offset:4px}
+    [hidden] {display:none !important}
+    .wrap {max-width:1720px;margin:auto;padding:0 clamp(18px,4.8vw,88px) 54px}
+    .masthead {display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--ink)}
+    .identity {display:inline-flex;gap:9px;align-items:center;font:600 12px var(--mono);letter-spacing:-.04em}
+    .mark {width:16px;height:16px;display:grid;grid-template:repeat(2,1fr)/repeat(2,1fr);gap:1px;transform:rotate(-6deg)}
+    .mark i {background:var(--wine);border-radius:2px 6px 2px 5px}
+    .mark i:nth-child(2),.mark i:nth-child(3) {transform:rotate(90deg)}
+    .total {font-size:12px;font-weight:500;color:var(--muted)}
+    .total b {font:600 13px var(--mono);color:var(--wine)}
+    .hero {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(27px,4.2vw,67px) 0 clamp(19px,2.7vw,42px)}
+    h1 {margin:0;font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif;font-size:clamp(34px,4.2vw,74px);font-weight:600;letter-spacing:-.072em;line-height:1.19}
+    .search {display:flex;align-items:center;width:min(30vw,320px);gap:9px;padding:9px 0 8px;border-bottom:1px solid #918b81;color:var(--muted)}
+    .search:focus-within {border-color:var(--wine)}
+    .search svg {width:16px;height:16px;flex:none}
+    .search input {width:100%;min-width:0;border:0;outline:none;background:none;font-size:13px;line-height:1.55}
+    .search input:focus-visible {outline:none}
+    .search kbd {border:1px solid var(--line);border-radius:3px;color:var(--muted);padding:1px 5px;font:11px var(--mono)}
+    .browser-controls {display:flex;align-items:flex-start;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px}
+    .collection {font-size:11px;font-weight:500;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+    .collection select {border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;border-radius:4px;padding:7px;min-width:144px}
+    #filters {display:flex;flex-wrap:wrap;gap:7px}
+    @media (max-width:760px) {.browser-controls {flex-direction:column;gap:12px}.collection {align-items:center;flex-direction:row;gap:10px}}
+    .filter {background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:31px;display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1}
+    .filter span {font:10px var(--mono);opacity:.8}
+    .filter:hover {border-color:#998a87}
+    .filter[aria-pressed="true"] {background:var(--wine);color:#fff;border-color:var(--wine)}
+    .result-line {display:flex;align-items:center;min-height:44px;margin:0;color:var(--muted);font-size:12px}
+    #grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:24px clamp(13px,1.6vw,28px)}
+    .card {min-width:0;display:block;width:100%;padding:0;border:0;background:transparent;text-align:left}
+    .photo {display:block;position:relative;aspect-ratio:3/2;background:#e9e6df;overflow:hidden;border-radius:3px}
+    .photo img {width:100%;height:100%;display:block;object-fit:contain;transition:transform .18s ease}
+    @media (hover:hover) {.card:hover .photo img {transform:scale(1.018)} .card:hover .card-title {color:var(--wine)}}
+    .caption {display:flex;align-items:baseline;gap:8px;padding-top:9px;line-height:1.45}
+    .item-id {font:11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+    .card-title {font-size:14px;font-weight:600;overflow-wrap:anywhere}
+    .empty {text-align:center;padding:50px 12px;color:var(--muted)}
+    .empty button {display:block;margin:15px auto 0;background:none;border:0;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+    dialog {position:fixed;width:min(1130px,calc(100% - 54px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 22px 90px #1210164d}
+    dialog::backdrop {background:#211d20bd}
+    html:has(dialog[open]) {overflow:hidden}
+    .modal-inner {padding:clamp(17px,3vw,38px)}
+    .modal-top,.modal-foot {display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .meta {color:var(--wine);font-size:12px;display:flex;gap:9px;align-items:center;line-height:1.5}
+    .meta b {font:600 12px var(--mono)}
+    h2 {margin:6px 0 0;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-.04em}
+    .icon-btn {width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:transparent;border-radius:50%}
+    .icon-btn svg {width:16px;height:16px;pointer-events:none}
+    .icon-btn:hover {border-color:var(--wine);color:var(--wine)}
+    .icon-btn:disabled {opacity:.35;cursor:default}
+    .comparison {display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0}
+    figure {position:relative;margin:0;min-width:0}
+    .compare-frame {width:100%;aspect-ratio:3/2;background:#e8e5df;display:block;object-fit:contain;border-radius:3px}
+    figcaption {margin-top:6px;font-size:12px;line-height:1.4;color:var(--muted)}
+    .slug {font-family:var(--mono);overflow-wrap:anywhere}
+    .modal-foot {border-top:1px solid var(--line);padding-top:17px}
+    .actions,.pager {display:flex;gap:9px;align-items:center}
+    #copy {border:1px solid var(--wine);border-radius:4px;background:var(--wine);color:white;padding:9px 15px;min-height:38px;font-size:13px}
+    #copy:hover {background:#692134}
+    #page-num {text-align:center;min-width:64px;color:var(--muted);font:11px var(--mono)}
+    #notice {color:var(--muted);font-size:12px}
+    #manual {width:100%;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px;font:12px var(--mono)}
+    .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media (max-width:700px) {
+      .hero {flex-direction:column;align-items:stretch;gap:16px}
+      .search {width:100%}
+      .search kbd {display:none}
+      .filter {padding:7px 9px}
+      #filters {gap:5px;padding-bottom:14px}
+      #grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 10px}
+      .caption {gap:5px;padding-top:6px}
+      .card-title {font-size:13px}
+      dialog {width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+      .comparison {gap:15px;margin:18px 0;grid-template-columns:1fr}
+      .compare-frame {max-height:30dvh}
+      .actions {flex-wrap:wrap;gap:5px}
+      .modal-foot {gap:7px}
+      .pager {gap:4px}
+      #page-num {min-width:48px}
+    }
+    @media (prefers-reduced-motion:reduce) {.photo img {transition:none}}
+  .destinations{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:13px}
+    .masthead{gap:14px;flex-wrap:wrap;padding:13px 0}
+    .destinations a{color:var(--wine);text-decoration:none}
+    .destinations a:hover{text-decoration:underline}
+    .destinations a.install{color:#fff;background:var(--wine);padding:7px 13px;border-radius:4px}
+    @media(max-width:650px){.destinations{width:100%;justify-content:space-between;gap:6px}.total{display:none}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>stylize-assets</div>
+      <div class="destinations"><span class="total"><b id="total">0</b> 种风格</span><a href="portraits/">12 组人像配方 ↗</a><a href="https://github.com/bbds2802-maker/stylize-assets">GitHub</a><a class="install" href="stylize-assets.zip" download>下载 Skill ↓</a></div>
+    </header>
+    <div class="hero">
+      <h1>静态素材风格库</h1>
+      <label class="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+        <span class="sr">搜索编号、名称或英文标识</span>
+        <input type="search" id="search" placeholder="搜索编号、风格名或英文标识" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+    <div class="browser-controls">
+      <label class="collection">参考系列
+        <select id="collection" aria-label="参考系列"><option value="">全部系列</option></select>
+      </label>
+      <nav id="filters" aria-label="风格分类"></nav>
+    </div>
+    <p class="result-line" id="summary" role="status"></p>
+    <div id="grid"></div>
+    <div class="empty" id="empty" hidden>未找到匹配的风格。<button type="button" id="reset">清除筛选</button></div>
+  </main>
+  <dialog id="lightbox" aria-labelledby="name">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <div class="meta"><b id="ref"></b><span id="group"></span></div>
+          <h2 id="name"></h2>
+        </div>
+        <button type="button" id="close" class="icon-btn" aria-label="关闭对照图" title="关闭（Esc）" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="comparison">
+        <figure><img class="compare-frame" id="before" alt="未处理的原图"><figcaption>原图</figcaption></figure>
+        <figure><img class="compare-frame" id="after" alt=""><figcaption>效果 · <span class="slug" id="slug"></span></figcaption></figure>
+      </div>
+      <div class="modal-foot">
+        <div class="actions">
+          <button type="button" id="copy">复制使用指令</button>
+          <span id="notice" role="status"></span>
+        </div>
+        <div class="pager">
+          <button type="button" id="prev" class="icon-btn" aria-label="上一种风格" title="上一种（←）">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14 5-7 7 7 7"/></svg>
+          </button>
+          <span id="page-num" aria-live="polite"></span>
+          <button type="button" id="next" class="icon-btn" aria-label="下一种风格" title="下一种（→）">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <input type="text" id="manual" aria-label="风格使用指令" readonly hidden>
+    </div>
+  </dialog>
+  <script type="application/json" id="catalog-data">[{"id":"000","slug":"original","title":"原图","group":"原图","image":"images/000.jpg"},{"id":"001","slug":"duotone","title":"双色映射","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/001.jpg"},{"id":"002","slug":"dither","title":"有序抖色","group":"网屏与字符","sources":["fluxpic","ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/002.jpg"},{"id":"003","slug":"halftone","title":"半调网点","group":"网屏与字符","sources":["fluxpic","ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/003.jpg"},{"id":"004","slug":"riso","title":"双色孔版","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/004.jpg"},{"id":"005","slug":"gradient","title":"配套渐变","group":"生成背景","sources":["tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/005.jpg"},{"id":"006","slug":"pattern","title":"平铺纹样","group":"生成背景","sources":["tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/006.jpg"},{"id":"007","slug":"reeded-glass","title":"长虹玻璃","group":"变形","sources":["fluxpic","ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/007.jpg"},{"id":"008","slug":"chrome","title":"液态铬","group":"材质","sources":["fluxpic","ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/008.jpg"},{"id":"009","slug":"cut-paper","title":"层叠剪纸","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/009.jpg"},{"id":"010","slug":"woodcut","title":"木刻排线","group":"印刷","sources":[],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/010.jpg"},{"id":"011","slug":"low-poly","title":"低多边形","group":"像素与几何","sources":[],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/011.jpg"},{"id":"012","slug":"ascii","title":"ASCII 字符画","group":"网屏与字符","sources":["fluxpic","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/012.jpg"},{"id":"013","slug":"contours","title":"等明度线","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/013.jpg"},{"id":"014","slug":"film","title":"暖调胶片","group":"色调","sources":[],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/014.jpg"},{"id":"015","slug":"watercolor","title":"水彩","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/015.jpg"},{"id":"016","slug":"oil-paint","title":"油画笔触","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/016.jpg"},{"id":"017","slug":"charcoal","title":"炭笔","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/017.jpg"},{"id":"018","slug":"chalk-pastel","title":"粉彩","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/018.jpg"},{"id":"019","slug":"pen-ink","title":"钢笔墨绘","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/019.jpg"},{"id":"020","slug":"gouache","title":"水粉","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/020.jpg"},{"id":"021","slug":"blueprint","title":"工程蓝图","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/021.jpg"},{"id":"022","slug":"double-exposure","title":"双重曝光","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/022.jpg"},{"id":"023","slug":"edge-trace","title":"轮廓描摹","group":"绘画","sources":["ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/023.jpg"},{"id":"024","slug":"cross-hatch","title":"交叉排线","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/024.jpg"},{"id":"025","slug":"emboss","title":"压纹浮雕","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/025.jpg"},{"id":"026","slug":"painterly","title":"绘画色块","group":"绘画","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/026.jpg"},{"id":"027","slug":"photocopy","title":"复印机","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/027.jpg"},{"id":"028","slug":"xerox","title":"重曝复印","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/028.jpg"},{"id":"029","slug":"ink-bleed","title":"油墨洇边","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/029.jpg"},{"id":"030","slug":"scatter","title":"碎片散落","group":"印刷","sources":["ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/030.jpg"},{"id":"031","slug":"moire","title":"摩尔纹","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/031.jpg"},{"id":"032","slug":"misregistration","title":"套印偏移","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/032.jpg"},{"id":"033","slug":"threshold","title":"阈值黑白","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/033.jpg"},{"id":"034","slug":"bleach-stain","title":"漂白斑痕","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/034.jpg"},{"id":"035","slug":"linocut","title":"胶版刻印","group":"印刷","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/035.jpg"},{"id":"036","slug":"border-frame","title":"套色画框","group":"材质","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/036.jpg"},{"id":"037","slug":"plastic-wrap","title":"塑料薄膜","group":"材质","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/037.jpg"},{"id":"038","slug":"woven","title":"织物经纬","group":"材质","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/038.jpg"},{"id":"039","slug":"crumpled-paper","title":"褶皱纸","group":"材质","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/039.jpg"},{"id":"040","slug":"meander","title":"回旋纹","group":"材质","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/040.jpg"},{"id":"041","slug":"stippling","title":"点描","group":"材质","sources":["tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/041.jpg"},{"id":"042","slug":"bevel","title":"倒角高光","group":"材质","sources":["tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/042.jpg"},{"id":"043","slug":"cellular-automata","title":"细胞自动机","group":"材质","sources":["tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/043.jpg"},{"id":"044","slug":"light-leak","title":"暖色漏光","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/044.jpg"},{"id":"045","slug":"dreamy-aura","title":"柔光雾晕","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/045.jpg"},{"id":"046","slug":"bokeh","title":"散景光斑","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/046.jpg"},{"id":"047","slug":"orton","title":"奥顿柔光","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/047.jpg"},{"id":"048","slug":"lens-flare","title":"镜头炫光","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/048.jpg"},{"id":"049","slug":"halation","title":"红色晕光","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/049.jpg"},{"id":"050","slug":"holographic-foil","title":"全息镭射箔","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/050.jpg"},{"id":"051","slug":"aurora","title":"极光光幕","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/051.jpg"},{"id":"052","slug":"prism-light","title":"棱镜色散","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/052.jpg"},{"id":"053","slug":"sparkle","title":"星芒闪光","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/053.jpg"},{"id":"054","slug":"starlace","title":"星座连线","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/054.jpg"},{"id":"055","slug":"caustics","title":"水光焦散","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/055.jpg"},{"id":"056","slug":"lenticular","title":"光栅变图","group":"光效","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/056.jpg"},{"id":"057","slug":"noir","title":"黑白电影","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/057.jpg"},{"id":"058","slug":"posterize","title":"色阶海报","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/058.jpg"},{"id":"059","slug":"x-ray","title":"透视负片","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/059.jpg"},{"id":"060","slug":"solarize","title":"局部反转","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/060.jpg"},{"id":"061","slug":"cinematic","title":"青橙电影","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/061.jpg"},{"id":"062","slug":"night-vision","title":"绿色夜视","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/062.jpg"},{"id":"063","slug":"infrared","title":"红外假色","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/063.jpg"},{"id":"064","slug":"dreamy","title":"梦幻粉雾","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/064.jpg"},{"id":"065","slug":"golden-hour","title":"日落金调","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/065.jpg"},{"id":"066","slug":"moonlight","title":"月光蓝调","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/066.jpg"},{"id":"067","slug":"neon","title":"霓虹色谱","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/067.jpg"},{"id":"068","slug":"color-map","title":"循环色谱","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/068.jpg"},{"id":"069","slug":"gradient-map","title":"三色映射","group":"色调","sources":["ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/069.jpg"},{"id":"070","slug":"heatmap","title":"热力色谱","group":"色调","sources":["fluxpic","ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/070.jpg"},{"id":"071","slug":"thermal-glow","title":"热成像辉光","group":"色调","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/071.jpg"},{"id":"072","slug":"polar-coords","title":"极坐标卷曲","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/072.jpg"},{"id":"073","slug":"mirror","title":"镜面反射","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/073.jpg"},{"id":"074","slug":"twirl","title":"涡旋扭转","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/074.jpg"},{"id":"075","slug":"bulge","title":"局部膨胀","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/075.jpg"},{"id":"076","slug":"fisheye","title":"鱼眼投影","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/076.jpg"},{"id":"077","slug":"liquid-warp","title":"液体扭曲","group":"变形","sources":["ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/077.jpg"},{"id":"078","slug":"warp","title":"曲面扭曲","group":"变形","sources":["fluxpic","ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/078.jpg"},{"id":"079","slug":"broken-tiles","title":"碎裂拼砖","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/079.jpg"},{"id":"080","slug":"glass-warp","title":"压花玻璃","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/080.jpg"},{"id":"081","slug":"motion-blur","title":"方向动态模糊","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/081.jpg"},{"id":"082","slug":"fractal","title":"分形回环","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/082.jpg"},{"id":"083","slug":"repeater","title":"错列重复","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/083.jpg"},{"id":"084","slug":"mirror-tiles","title":"镜像拼贴","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/084.jpg"},{"id":"085","slug":"lens-distort","title":"镜头畸变","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/085.jpg"},{"id":"086","slug":"motion-trails","title":"变焦拖影","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/086.jpg"},{"id":"087","slug":"wave","title":"横向波浪","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/087.jpg"},{"id":"088","slug":"ripple","title":"同心水波","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/088.jpg"},{"id":"089","slug":"symmetry","title":"万花对称","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/089.jpg"},{"id":"090","slug":"frosted-glass","title":"磨砂玻璃","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/090.jpg"},{"id":"091","slug":"bubble-wrap","title":"气泡膜","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/091.jpg"},{"id":"092","slug":"flow-warp","title":"流场变形","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/092.jpg"},{"id":"093","slug":"melt","title":"垂直熔融","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/093.jpg"},{"id":"094","slug":"silk","title":"丝绸褶光","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/094.jpg"},{"id":"095","slug":"liquid-glass","title":"液态玻璃","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/095.jpg"},{"id":"096","slug":"loupe","title":"局部放大镜","group":"变形","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/096.jpg"},{"id":"097","slug":"magpie","title":"喜鹊特征追踪","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/097.jpg"},{"id":"098","slug":"afterglow","title":"熔光余晖","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/098.jpg"},{"id":"099","slug":"slipstream","title":"放射光迹","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/099.jpg"},{"id":"100","slug":"nacre","title":"珍珠母光泽","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/100.jpg"},{"id":"101","slug":"tremor","title":"模拟信号震颤","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/101.jpg"},{"id":"102","slug":"codeveil","title":"字符故障帘","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/102.jpg"},{"id":"103","slug":"opaline","title":"叠线山脊","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/103.jpg"},{"id":"104","slug":"disintegrate","title":"散落粒子","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/104.jpg"},{"id":"105","slug":"dome-tiles","title":"穹顶透镜阵列","group":"实验影像","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/105.jpg"},{"id":"106","slug":"voxel","title":"立体像素块","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/106.jpg"},{"id":"107","slug":"voxel-relief","title":"像素阶梯浮雕","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/107.jpg"},{"id":"108","slug":"blinds","title":"百叶折面","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/108.jpg"},{"id":"109","slug":"flip-panels","title":"翻片阵列","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/109.jpg"},{"id":"110","slug":"point-cloud","title":"透视点云","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/110.jpg"},{"id":"111","slug":"pin-art","title":"金属针雕","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/111.jpg"},{"id":"112","slug":"droste","title":"递归画框","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/112.jpg"},{"id":"113","slug":"hypnotic","title":"螺旋波纹","group":"立体","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/113.jpg"},{"id":"114","slug":"ascii-blur","title":"柔焦字符","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/114.jpg"},{"id":"115","slug":"ascii-glow","title":"辉光字符","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/115.jpg"},{"id":"116","slug":"ascii-tiles","title":"字符键帽","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/116.jpg"},{"id":"117","slug":"pixel-menagerie","title":"像素动物拼画","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/117.jpg"},{"id":"118","slug":"palette-dither","title":"限色扩散抖色","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/118.jpg"},{"id":"119","slug":"block-fault","title":"色块故障","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/119.jpg"},{"id":"120","slug":"comic-halftone","title":"漫画印刷网点","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/120.jpg"},{"id":"121","slug":"hive-screen","title":"蜂巢网屏","group":"网屏与字符","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/121.jpg"},{"id":"122","slug":"mosaic","title":"色块马赛克","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/122.jpg"},{"id":"123","slug":"pixel-art","title":"像素插画","group":"像素与几何","sources":["fluxpic","ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/123.jpg"},{"id":"124","slug":"pixel-tracker","title":"像素追踪框","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/124.jpg"},{"id":"125","slug":"crystallize","title":"结晶拼片","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/125.jpg"},{"id":"126","slug":"facets","title":"宝石切面","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/126.jpg"},{"id":"127","slug":"dots","title":"色点阵列","group":"像素与几何","sources":["ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/127.jpg"},{"id":"128","slug":"circle","title":"同心圆片","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/128.jpg"},{"id":"129","slug":"diamond","title":"菱形色块","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/129.jpg"},{"id":"130","slug":"triangle","title":"三角拼片","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/130.jpg"},{"id":"131","slug":"minus","title":"短横阵列","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/131.jpg"},{"id":"132","slug":"beads","title":"珠粒浮光","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/132.jpg"},{"id":"133","slug":"dice","title":"骰子拼画","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/133.jpg"},{"id":"134","slug":"ceramic-tile","title":"釉面瓷砖","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/134.jpg"},{"id":"135","slug":"cross-stitch","title":"十字绣","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/135.jpg"},{"id":"136","slug":"led","title":"LED 灯阵","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/136.jpg"},{"id":"137","slug":"hex-grid","title":"六角格","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/137.jpg"},{"id":"138","slug":"brick","title":"积木颗粒","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/138.jpg"},{"id":"139","slug":"lattice","title":"菱格编网","group":"像素与几何","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/139.jpg"},{"id":"140","slug":"pixel-sort","title":"像素排序","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/140.jpg"},{"id":"141","slug":"jpeg-corrupt","title":"JPEG 压缩失真","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/141.jpg"},{"id":"142","slug":"rgb-glitch","title":"RGB 信号故障","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/142.jpg"},{"id":"143","slug":"chromatic-shift","title":"色版位移","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/143.jpg"},{"id":"144","slug":"blob-tracker","title":"区域追踪标记","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/144.jpg"},{"id":"145","slug":"data-mosh","title":"视频块间错位","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/145.jpg"},{"id":"146","slug":"pixel-stretch","title":"像素拉伸","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/146.jpg"},{"id":"147","slug":"pixel-drift","title":"像素漂移","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/147.jpg"},{"id":"148","slug":"echo","title":"多重残像","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/148.jpg"},{"id":"149","slug":"slit-scan","title":"狭缝扫描","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/149.jpg"},{"id":"150","slug":"lens-fringing","title":"镜头边缘色散","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/150.jpg"},{"id":"151","slug":"shatter","title":"碎片错位","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/151.jpg"},{"id":"152","slug":"smear","title":"拖抹","group":"信号故障","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/152.jpg"},{"id":"153","slug":"retro-gaming","title":"复古游戏","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/153.jpg"},{"id":"154","slug":"camcorder","title":"手持摄录机","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/154.jpg"},{"id":"155","slug":"game-boy","title":"掌机四色","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/155.jpg"},{"id":"156","slug":"scanlines","title":"扫描线","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/156.jpg"},{"id":"157","slug":"crt","title":"显像管屏幕","group":"复古","sources":["ditther","tooooools"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/157.jpg"},{"id":"158","slug":"vhs","title":"录像带","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/158.jpg"},{"id":"159","slug":"anaglyph","title":"红青立体","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/159.jpg"},{"id":"160","slug":"split-flap","title":"翻页显示牌","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/160.jpg"},{"id":"161","slug":"marquee","title":"灯泡点阵","group":"复古","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/161.jpg"},{"id":"162","slug":"faulty-terminal","title":"故障终端","group":"复古","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/162.jpg"},{"id":"163","slug":"letter-glitch","title":"字符错码","group":"复古","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/163.jpg"},{"id":"164","slug":"water","title":"水面折射","group":"材质","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/164.jpg"},{"id":"165","slug":"paper-texture","title":"纤维纸张","group":"材质","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/165.jpg"},{"id":"166","slug":"halftone-cmyk","title":"彩印网屏","group":"材质","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/166.jpg"},{"id":"167","slug":"gem-smoke","title":"宝石烟雾","group":"材质","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/167.jpg"},{"id":"168","slug":"mesh-gradient","title":"流动网格渐变","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/168.jpg"},{"id":"169","slug":"static-mesh-gradient","title":"网格渐变","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/169.jpg"},{"id":"170","slug":"static-radial-gradient","title":"径向光晕","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/170.jpg"},{"id":"171","slug":"grain-gradient","title":"颗粒渐变","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/171.jpg"},{"id":"172","slug":"dithering","title":"抖色波带","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/172.jpg"},{"id":"173","slug":"dot-orbit","title":"轨道点阵","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/173.jpg"},{"id":"174","slug":"dot-grid","title":"明暗点阵","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/174.jpg"},{"id":"175","slug":"dot-circles","title":"同心圆点阵","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/175.jpg"},{"id":"176","slug":"spiral","title":"螺旋曲线","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/176.jpg"},{"id":"177","slug":"swirl","title":"旋转色涡","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/177.jpg"},{"id":"178","slug":"waves","title":"层叠波纹","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/178.jpg"},{"id":"179","slug":"neuro-noise","title":"神经脉络","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/179.jpg"},{"id":"180","slug":"perlin-noise","title":"柏林噪声","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/180.jpg"},{"id":"181","slug":"simplex-noise","title":"单纯形噪声","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/181.jpg"},{"id":"182","slug":"voronoi","title":"泰森多边形","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/182.jpg"},{"id":"183","slug":"metaballs","title":"融合液滴","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/183.jpg"},{"id":"184","slug":"color-panels","title":"斜切色板","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/184.jpg"},{"id":"185","slug":"pulsing-border","title":"呼吸光边","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/185.jpg"},{"id":"186","slug":"smoke-ring","title":"烟雾光环","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/186.jpg"},{"id":"187","slug":"god-rays","title":"放射光束","group":"生成背景","sources":["fluxpic"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/187.jpg"},{"id":"188","slug":"curve","title":"对比曲线","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/188.jpg"},{"id":"189","slug":"color-adjust","title":"鲜亮调色","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/189.jpg"},{"id":"190","slug":"sharpen","title":"锐化","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/190.jpg"},{"id":"191","slug":"blur","title":"柔焦虚化","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/191.jpg"},{"id":"192","slug":"noise","title":"银盐噪点","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/192.jpg"},{"id":"193","slug":"vignette","title":"暗角","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/193.jpg"},{"id":"194","slug":"bloom","title":"泛光","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/194.jpg"},{"id":"195","slug":"tilt-shift","title":"移轴微缩","group":"基础调整","sources":["ditther"],"recipe":"纸色、墨色、强调色依次用 #FCF1E6、#1C2340、#D15274，随机种子 17，纹理尺度 8。","image":"images/195.jpg"}]</script>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const entries = JSON.parse($('catalog-data').textContent);
+    const source = entries.find(entry => entry.slug === 'original') || entries[0];
+    const effects = entries.filter(entry => entry !== source && entry.slug !== 'original');
+    const collection = $('collection');
+    const sources = {fluxpic:'FluxPic', ditther:'Ditther', tooooools:'Tooooools'};
+    const inCollection = entry => !collection.value || entry.sources.includes(collection.value);
+    for (const [id, label] of Object.entries(sources)) {
+      const count = effects.filter(entry => entry.sources.includes(id)).length;
+      if (count) collection.add(new Option(label + ' · ' + count, id));
+    }
+    const modal = $('lightbox');
+    const search = $('search');
+    let category = null;
+    let visible = [];
+    let current = 0;
+    let opener = null;
+
+    function imageSource(target, entry) {
+      const src = entry && entry.image;
+      if (typeof src === 'string' && /^images\/[0-9]{3}\.jpg$/.test(src)) {
+        target.src = src;
+      } else {
+        target.removeAttribute('src');
+      }
+    }
+    function addFilter(label, count, value) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'filter';
+      const total = document.createElement('span');
+      total.textContent = count;
+      button.append(document.createTextNode(label), total);
+      button.setAttribute('aria-pressed', String(value === category));
+      button.addEventListener('click', () => {
+        category = value;
+        for (const peer of $('filters').children) {
+          peer.setAttribute('aria-pressed', String(peer === button));
+        }
+        refresh();
+      });
+      $('filters').append(button);
+    }
+    function card(entry, index) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card';
+      btn.setAttribute('aria-label', entry.id + ' ' + entry.title + '，对照原图');
+      btn.setAttribute('aria-haspopup', 'dialog');
+      const picture = document.createElement('span');
+      picture.className = 'photo';
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = index < 10 ? 'eager' : 'lazy';
+      image.decoding = 'async';
+      imageSource(image, entry);
+      picture.append(image);
+      const caption = document.createElement('span');
+      caption.className = 'caption';
+      const id = document.createElement('span');
+      id.className = 'item-id';
+      id.textContent = entry.id;
+      const title = document.createElement('span');
+      title.className = 'card-title';
+      title.textContent = entry.title;
+      caption.append(id, title);
+      btn.append(picture, caption);
+      btn.addEventListener('click', () => {
+        opener = btn;
+        display(index);
+        modal.showModal();
+      });
+      return btn;
+    }
+    function refresh() {
+      const query = search.value.trim().toLowerCase();
+      const terms = query.split(/\s+/).filter(Boolean);
+      visible = effects.filter(entry => {
+        if (!inCollection(entry) || (category !== null && entry.group !== category)) return false;
+        const text = [entry.id, entry.title, entry.slug, entry.group].join(' ').toLowerCase();
+        return terms.every(term => text.includes(term));
+      });
+      const list = document.createDocumentFragment();
+      visible.forEach((entry, index) => list.append(card(entry, index)));
+      $('grid').replaceChildren(list);
+      $('summary').textContent = (category || '全部风格') + ' · ' + visible.length + ' 项';
+      $('empty').hidden = visible.length > 0;
+    }
+    function display(index) {
+      if (index < 0 || index >= visible.length) return;
+      current = index;
+      const entry = visible[index];
+      $('ref').textContent = entry.id;
+      $('group').textContent = entry.group;
+      $('name').textContent = entry.title;
+      $('slug').textContent = entry.slug;
+      $('after').alt = entry.title + '的静态预览';
+      imageSource($('after'), entry);
+      $('page-num').textContent = (index + 1) + ' / ' + visible.length;
+      $('prev').disabled = index === 0;
+      $('next').disabled = index === visible.length - 1;
+      $('manual').hidden = true;
+      $('notice').textContent = '';
+    }
+    async function copyPrompt() {
+      const entry = visible[current];
+      const prompt = '$stylize-assets 把我提供的图片做成 ' + entry.id + '「' + entry.title + '」（' + entry.slug + '）。' + entry.recipe + '导出单张静态 PNG 和配方。';
+      try {
+        await navigator.clipboard.writeText(prompt);
+      } catch (_) {
+        const field = $('manual');
+        field.value = prompt;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) {
+          $('notice').textContent = '请复制下方已选中的指令';
+          return;
+        }
+        field.hidden = true;
+        $('copy').focus();
+      }
+      $('notice').textContent = '已复制';
+    }
+    $('total').textContent = effects.length;
+    imageSource($('before'), source);
+    function refreshCollection() {
+      category = null;
+      const items = effects.filter(inCollection);
+      const categories = new Map();
+      items.forEach(e => categories.set(e.group, 1 + (categories.get(e.group) || 0)));
+      $('filters').replaceChildren();
+      addFilter('全部', items.length, null);
+      for (const [group, count] of categories) addFilter(group, count, group);
+      refresh();
+    }
+    collection.addEventListener('change', refreshCollection);
+    refreshCollection();
+    search.addEventListener('input', refresh);
+    $('reset').addEventListener('click', () => {
+      search.value = '';
+      collection.value = '';
+      refreshCollection();
+      search.focus();
+    });
+    $('prev').addEventListener('click', () => display(current - 1));
+    $('next').addEventListener('click', () => display(current + 1));
+    $('close').addEventListener('click', () => modal.close());
+    $('copy').addEventListener('click', copyPrompt);
+    modal.addEventListener('close', () => opener?.focus({preventScroll:true}));
+    modal.addEventListener('click', event => {
+      if (event.target !== modal) return;
+      const box = modal.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) modal.close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+      if (modal.open) {
+        if (event.target === $('manual')) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          display(current + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+        return;
+      }
+      if (event.key === '/' && event.target !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+  </script>
+</body>
+</html>

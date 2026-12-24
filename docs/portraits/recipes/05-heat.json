@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "layers": [
+    "motion-trails"
+  ],
+  "strength": 0.96,
+  "mode": "single",
+  "style": "thermal-glow",
+  "paper": "#FFE6B5",
+  "ink": "#111020",
+  "accent": "#EF5144",
+  "size": [
+    1536,
+    1024
+  ],
+  "focus": [
+    0.595,
+    0.39
+  ],
+  "scale": 12,
+  "seed": 9,
+  "transparent": false
+}

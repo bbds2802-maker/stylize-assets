@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>静态素材风格库</title>
+  <style>
+    :root {
+      --paper:#f8f7f3; --ink:#242121; --muted:#68635f; --line:#d8d4ca;
+      --wine:#812e42; --tint:#efe5e4; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+      color:var(--ink); background:var(--paper); font-synthesis:none;
+    }
+    * {box-sizing:border-box}
+    body {margin:0}
+    button,input {font:inherit;color:inherit}
+    button {cursor:pointer}
+    button:focus-visible,input:focus-visible,a:focus-visible {outline:2px solid var(--wine);outline-offset:4px}
+    [hidden] {display:none !important}
+    .wrap {max-width:1720px;margin:auto;padding:0 clamp(18px,4.8vw,88px) 54px}
+    .masthead {display:flex;justify-content:space-between;align-items:center;min-height:58px;border-bottom:1px solid var(--ink)}
+    .identity {display:inline-flex;gap:9px;align-items:center;font:600 12px var(--mono);letter-spacing:-.04em}
+    .mark {width:16px;height:16px;display:grid;grid-template:repeat(2,1fr)/repeat(2,1fr);gap:1px;transform:rotate(-6deg)}
+    .mark i {background:var(--wine);border-radius:2px 6px 2px 5px}
+    .mark i:nth-child(2),.mark i:nth-child(3) {transform:rotate(90deg)}
+    .total {font-size:12px;font-weight:500;color:var(--muted)}
+    .total b {font:600 13px var(--mono);color:var(--wine)}
+    .hero {display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(27px,4.2vw,67px) 0 clamp(19px,2.7vw,42px)}
+    h1 {margin:0;font-family:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif;font-size:clamp(34px,4.2vw,74px);font-weight:600;letter-spacing:-.072em;line-height:1.19}
+    .search {display:flex;align-items:center;width:min(30vw,320px);gap:9px;padding:9px 0 8px;border-bottom:1px solid #918b81;color:var(--muted)}
+    .search:focus-within {border-color:var(--wine)}
+    .search svg {width:16px;height:16px;flex:none}
+    .search input {width:100%;min-width:0;border:0;outline:none;background:none;font-size:13px;line-height:1.55}
+    .search input:focus-visible {outline:none}
+    .search kbd {border:1px solid var(--line);border-radius:3px;color:var(--muted);padding:1px 5px;font:11px var(--mono)}
+    .browser-controls {display:flex;align-items:flex-start;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px}
+    .collection {font-size:11px;font-weight:500;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+    .collection select {border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;border-radius:4px;padding:7px;min-width:144px}
+    #filters {display:flex;flex-wrap:wrap;gap:7px}
+    @media (max-width:760px) {.browser-controls {flex-direction:column;gap:12px}.collection {align-items:center;flex-direction:row;gap:10px}}
+    .filter {background:transparent;border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-height:31px;display:inline-flex;align-items:center;gap:7px;font-size:12px;line-height:1}
+    .filter span {font:10px var(--mono);opacity:.8}
+    .filter:hover {border-color:#998a87}
+    .filter[aria-pressed="true"] {background:var(--wine);color:#fff;border-color:var(--wine)}
+    .result-line {display:flex;align-items:center;min-height:44px;margin:0;color:var(--muted);font-size:12px}
+    #grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:24px clamp(13px,1.6vw,28px)}
+    .card {min-width:0;display:block;width:100%;padding:0;border:0;background:transparent;text-align:left}
+    .photo {display:block;position:relative;aspect-ratio:3/2;background:#e9e6df;overflow:hidden;border-radius:3px}
+    .photo img {width:100%;height:100%;display:block;object-fit:contain;transition:transform .18s ease}
+    @media (hover:hover) {.card:hover .photo img {transform:scale(1.018)} .card:hover .card-title {color:var(--wine)}}
+    .caption {display:flex;align-items:baseline;gap:8px;padding-top:9px;line-height:1.45}
+    .item-id {font:11px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+    .card-title {font-size:14px;font-weight:600;overflow-wrap:anywhere}
+    .empty {text-align:center;padding:50px 12px;color:var(--muted)}
+    .empty button {display:block;margin:15px auto 0;background:none;border:0;color:var(--wine);text-decoration:underline;text-underline-offset:4px}
+    dialog {position:fixed;width:min(1130px,calc(100% - 54px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);box-shadow:0 22px 90px #1210164d}
+    dialog::backdrop {background:#211d20bd}
+    html:has(dialog[open]) {overflow:hidden}
+    .modal-inner {padding:clamp(17px,3vw,38px)}
+    .modal-top,.modal-foot {display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .meta {color:var(--wine);font-size:12px;display:flex;gap:9px;align-items:center;line-height:1.5}
+    .meta b {font:600 12px var(--mono)}
+    h2 {margin:6px 0 0;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.25;letter-spacing:-.04em}
+    .icon-btn {width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--line);background:transparent;border-radius:50%}
+    .icon-btn svg {width:16px;height:16px;pointer-events:none}
+    .icon-btn:hover {border-color:var(--wine);color:var(--wine)}
+    .icon-btn:disabled {opacity:.35;cursor:default}
+    .comparison {display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0}
+    figure {position:relative;margin:0;min-width:0}
+    .compare-frame {width:100%;aspect-ratio:3/2;background:#e8e5df;display:block;object-fit:contain;border-radius:3px}
+    figcaption {margin-top:6px;font-size:12px;line-height:1.4;color:var(--muted)}
+    .slug {font-family:var(--mono);overflow-wrap:anywhere}
+    .modal-foot {border-top:1px solid var(--line);padding-top:17px}
+    .actions,.pager {display:flex;gap:9px;align-items:center}
+    #copy {border:1px solid var(--wine);border-radius:4px;background:var(--wine);color:white;padding:9px 15px;min-height:38px;font-size:13px}
+    #copy:hover {background:#692134}
+    #page-num {text-align:center;min-width:64px;color:var(--muted);font:11px var(--mono)}
+    #notice {color:var(--muted);font-size:12px}
+    #manual {width:100%;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:8px;font:12px var(--mono)}
+    .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    @media (max-width:700px) {
+      .hero {flex-direction:column;align-items:stretch;gap:16px}
+      .search {width:100%}
+      .search kbd {display:none}
+      .filter {padding:7px 9px}
+      #filters {gap:5px;padding-bottom:14px}
+      #grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 10px}
+      .caption {gap:5px;padding-top:6px}
+      .card-title {font-size:13px}
+      dialog {width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+      .comparison {gap:15px;margin:18px 0;grid-template-columns:1fr}
+      .compare-frame {max-height:30dvh}
+      .actions {flex-wrap:wrap;gap:5px}
+      .modal-foot {gap:7px}
+      .pager {gap:4px}
+      #page-num {min-width:48px}
+    }
+    @media (prefers-reduced-motion:reduce) {.photo img {transition:none}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>stylize-assets</div>
+      <span class="total"><b id="total">0</b> 种风格</span>
+    </header>
+    <div class="hero">
+      <h1>静态素材风格库</h1>
+      <label class="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+        <span class="sr">搜索编号、名称或英文标识</span>
+        <input type="search" id="search" placeholder="搜索编号、风格名或英文标识" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+    </div>
+    <div class="browser-controls">
+      <label class="collection">参考系列
+        <select id="collection" aria-label="参考系列"><option value="">全部系列</option></select>
+      </label>
+      <nav id="filters" aria-label="风格分类"></nav>
+    </div>
+    <p class="result-line" id="summary" role="status"></p>
+    <div id="grid"></div>
+    <div class="empty" id="empty" hidden>未找到匹配的风格。<button type="button" id="reset">清除筛选</button></div>
+  </main>
+  <dialog id="lightbox" aria-labelledby="name">
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <div class="meta"><b id="ref"></b><span id="group"></span></div>
+          <h2 id="name"></h2>
+        </div>
+        <button type="button" id="close" class="icon-btn" aria-label="关闭对照图" title="关闭（Esc）" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <div class="comparison">
+        <figure><img class="compare-frame" id="before" alt="未处理的原图"><figcaption>原图</figcaption></figure>
+        <figure><img class="compare-frame" id="after" alt=""><figcaption>效果 · <span class="slug" id="slug"></span></figcaption></figure>
+      </div>
+      <div class="modal-foot">
+        <div class="actions">
+          <button type="button" id="copy">复制使用指令</button>
+          <span id="notice" role="status"></span>
+        </div>
+        <div class="pager">
+          <button type="button" id="prev" class="icon-btn" aria-label="上一种风格" title="上一种（←）">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m14 5-7 7 7 7"/></svg>
+          </button>
+          <span id="page-num" aria-live="polite"></span>
+          <button type="button" id="next" class="icon-btn" aria-label="下一种风格" title="下一种（→）">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m10 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <input type="text" id="manual" aria-label="风格使用指令" readonly hidden>
+    </div>
+  </dialog>
+  <script type="application/json" id="catalog-data">__GALLERY_DATA__</script>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const entries = JSON.parse($('catalog-data').textContent);
+    const source = entries.find(entry => entry.slug === 'original') || entries[0];
+    const effects = entries.filter(entry => entry !== source && entry.slug !== 'original');
+    const collection = $('collection');
+    const sources = {fluxpic:'FluxPic', ditther:'Ditther', tooooools:'Tooooools'};
+    const inCollection = entry => !collection.value || entry.sources.includes(collection.value);
+    for (const [id, label] of Object.entries(sources)) {
+      const count = effects.filter(entry => entry.sources.includes(id)).length;
+      if (count) collection.add(new Option(label + ' · ' + count, id));
+    }
+    const modal = $('lightbox');
+    const search = $('search');
+    let category = null;
+    let visible = [];
+    let current = 0;
+    let opener = null;
+
+    function imageSource(target, entry) {
+      const src = entry && entry.image;
+      if (typeof src === 'string' && /^data:image\/(?:png|jpe?g|webp|avif);base64,/i.test(src)) {
+        target.src = src;
+      } else {
+        target.removeAttribute('src');
+      }
+    }
+    function addFilter(label, count, value) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'filter';
+      const total = document.createElement('span');
+      total.textContent = count;
+      button.append(document.createTextNode(label), total);
+      button.setAttribute('aria-pressed', String(value === category));
+      button.addEventListener('click', () => {
+        category = value;
+        for (const peer of $('filters').children) {
+          peer.setAttribute('aria-pressed', String(peer === button));
+        }
+        refresh();
+      });
+      $('filters').append(button);
+    }
+    function card(entry, index) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'card';
+      btn.setAttribute('aria-label', entry.id + ' ' + entry.title + '，对照原图');
+      btn.setAttribute('aria-haspopup', 'dialog');
+      const picture = document.createElement('span');
+      picture.className = 'photo';
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = index < 10 ? 'eager' : 'lazy';
+      image.decoding = 'async';
+      imageSource(image, entry);
+      picture.append(image);
+      const caption = document.createElement('span');
+      caption.className = 'caption';
+      const id = document.createElement('span');
+      id.className = 'item-id';
+      id.textContent = entry.id;
+      const title = document.createElement('span');
+      title.className = 'card-title';
+      title.textContent = entry.title;
+      caption.append(id, title);
+      btn.append(picture, caption);
+      btn.addEventListener('click', () => {
+        opener = btn;
+        display(index);
+        modal.showModal();
+      });
+      return btn;
+    }
+    function refresh() {
+      const query = search.value.trim().toLowerCase();
+      const terms = query.split(/\s+/).filter(Boolean);
+      visible = effects.filter(entry => {
+        if (!inCollection(entry) || (category !== null && entry.group !== category)) return false;
+        const text = [entry.id, entry.title, entry.slug, entry.group].join(' ').toLowerCase();
+        return terms.every(term => text.includes(term));
+      });
+      const list = document.createDocumentFragment();
+      visible.forEach((entry, index) => list.append(card(entry, index)));
+      $('grid').replaceChildren(list);
+      $('summary').textContent = (category || '全部风格') + ' · ' + visible.length + ' 项';
+      $('empty').hidden = visible.length > 0;
+    }
+    function display(index) {
+      if (index < 0 || index >= visible.length) return;
+      current = index;
+      const entry = visible[index];
+      $('ref').textContent = entry.id;
+      $('group').textContent = entry.group;
+      $('name').textContent = entry.title;
+      $('slug').textContent = entry.slug;
+      $('after').alt = entry.title + '的静态预览';
+      imageSource($('after'), entry);
+      $('page-num').textContent = (index + 1) + ' / ' + visible.length;
+      $('prev').disabled = index === 0;
+      $('next').disabled = index === visible.length - 1;
+      $('manual').hidden = true;
+      $('notice').textContent = '';
+    }
+    async function copyPrompt() {
+      const entry = visible[current];
+      const prompt = '$stylize-assets 把我提供的图片做成 ' + entry.id + '「' + entry.title + '」（' + entry.slug + '）。' + entry.recipe + '导出单张静态 PNG 和配方。';
+      try {
+        await navigator.clipboard.writeText(prompt);
+      } catch (_) {
+        const field = $('manual');
+        field.value = prompt;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        if (!document.execCommand('copy')) {
+          $('notice').textContent = '请复制下方已选中的指令';
+          return;
+        }
+        field.hidden = true;
+        $('copy').focus();
+      }
+      $('notice').textContent = '已复制';
+    }
+    $('total').textContent = effects.length;
+    imageSource($('before'), source);
+    function refreshCollection() {
+      category = null;
+      const items = effects.filter(inCollection);
+      const categories = new Map();
+      items.forEach(e => categories.set(e.group, 1 + (categories.get(e.group) || 0)));
+      $('filters').replaceChildren();
+      addFilter('全部', items.length, null);
+      for (const [group, count] of categories) addFilter(group, count, group);
+      refresh();
+    }
+    collection.addEventListener('change', refreshCollection);
+    refreshCollection();
+    search.addEventListener('input', refresh);
+    $('reset').addEventListener('click', () => {
+      search.value = '';
+      collection.value = '';
+      refreshCollection();
+      search.focus();
+    });
+    $('prev').addEventListener('click', () => display(current - 1));
+    $('next').addEventListener('click', () => display(current + 1));
+    $('close').addEventListener('click', () => modal.close());
+    $('copy').addEventListener('click', copyPrompt);
+    modal.addEventListener('close', () => opener?.focus({preventScroll:true}));
+    modal.addEventListener('click', event => {
+      if (event.target !== modal) return;
+      const box = modal.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) modal.close();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+      if (modal.open) {
+        if (event.target === $('manual')) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          display(current + (event.key === 'ArrowLeft' ? -1 : 1));
+        }
+        return;
+      }
+      if (event.key === '/' && event.target !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+  </script>
+</body>
+</html>

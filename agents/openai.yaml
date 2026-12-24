@@ -1,0 +1,4 @@
+interface:
+  display_name: "静态素材风格库"
+  short_description: "用已有图片浏览、叠加和复用静态效果，制作主图、特写与背景"
+  default_prompt: "用 $stylize-assets 给这张图做一份可搜索的风格预览，我想按编号选效果。"
